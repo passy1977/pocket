@@ -1,0 +1,13 @@
+# Install: sudo install -m 644 -o root -g root logrotate/pocket-web-backend /etc/logrotate.d/
+/opt/pocket/docker-volumes/pocket-web-logs/application.log {
+    su antoniosalsi antoniosalsi
+    daily
+    rotate 7
+    maxsize 20M
+    dateext
+    compress
+    missingok
+    notifempty
+    # The container keeps the file open in append mode: truncate it in place
+    copytruncate
+}
