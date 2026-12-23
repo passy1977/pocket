@@ -7,7 +7,7 @@ services:
     networks:
       - pocket-network
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     volumes:
       - pocket_db_data:/var/lib/mysql
       - ./docker-volumes/pocket5.sql:/docker-entrypoint-initdb.d/init.sql:ro
@@ -45,7 +45,6 @@ services:
       - pocket-network
     ports:
       - "${SERVER_PORT:-8081}:8081"
-      - "5005:5005"  # Debug port
     volumes:
       # Application logs
       - ./docker-volumes/pocket-logs:/var/log/pocket
@@ -91,7 +90,6 @@ services:
         -XX:HeapDumpPath=/var/log/pocket/
         -Dfile.encoding=UTF-8
         -Djava.security.egd=file:/dev/./urandom
-        -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
       
       # Database connection URL (constructed automatically)
       SPRING_DATASOURCE_URL: jdbc:mariadb://pocket-db:3306/pocket5?useUnicode=true&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=UTC&autoReconnect=true&sslMode=DISABLED
@@ -152,7 +150,7 @@ services:
       pocket-backend:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:${POCKET_PORT:-8080}/health"]
+      test: ["CMD", "curl", "-f", "http://localhost:${POCKET_PORT:-8080}/"]
       interval: 30s
       timeout: 10s
       retries: 5
